@@ -1,0 +1,12 @@
+services:
+  print-web:
+    build: .
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      CUPS_SERVER: ${CUPS_SERVER:-127.0.0.1:631}
+      PRINTER_NAME: ${PRINTER_NAME:-Canon_TS3300}
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
