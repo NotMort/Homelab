@@ -47,16 +47,7 @@ cp .env.example .env
 
 Open `http://YOUR_DOCKER_HOST_IP:8080`. Host networking is intentional so the app can reach local CUPS. The old website must not occupy port 8080. No uploaded PDFs are stored permanently by the web app, though CUPS may retain spool data according to its configuration.
 
-## Homepage
 
-```yaml
-- Utilities:
-    - Print Server:
-        icon: mdi-printer
-        href: http://YOUR_DOCKER_HOST_IP:8080
-        description: Upload and print PDFs
-        siteMonitor: http://YOUR_DOCKER_HOST_IP:8080
-```
 
 ## Security and limitations
 
