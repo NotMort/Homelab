@@ -188,29 +188,6 @@ Passwords, private keys, authentication tokens
 and personal configuration files should never
 be committed to this repository.
 
-## 🗺️ Roadmap
-
-- [x] Proxmox virtualization server
-- [x] Self-hosted print server
-- [x] Kubernetes cluster
-- [x] GitOps deployments
-- [x] Infrastructure monitoring
-- [x] Self-hosted media center
-- [x] Mobile remote control application
-- [ ] Automated infrastructure backups
-- [ ] Centralized configuration management
-- [ ] Automated application installation
-- [ ] Expanded CI/CD pipelines
-- [ ] Additional homelab automation
-
-## 👨‍💻 Author
-
-**Martin Gruber (NotMort)**
-
-Software developer, homelab enthusiast and
-professional repurposer of old computers.
-
-[GitHub Profile](https://github.com/NotMort)
 
 ---
 
