@@ -5,7 +5,7 @@ from services import browser, audio, playback
 
 app = FastAPI(
     title="Mort Media Hub",
-    version="0.2.0"
+    version="0.3.0"
 )
 
 
@@ -75,3 +75,9 @@ def control_playback(request: PlaybackRequest):
         return {"success": True}
     except ValueError as exc:
         raise HTTPException(400, str(exc))
+
+
+# Smart remote mouse and keyboard controls
+from remote_api import router as remote_router
+
+app.include_router(remote_router)

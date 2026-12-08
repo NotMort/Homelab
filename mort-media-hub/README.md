@@ -211,3 +211,59 @@ the television.
 
 Do not expose the HTTP dashboard or noVNC directly
 to the public internet.
+
+## Smart Remote
+
+Introduced in v0.3.0, Smart Remote transforms the
+Media Hub dashboard into a mobile TV remote.
+
+### Mouse Controls
+
+- Swipe with one finger to move the physical cursor.
+- Tap the touchpad to perform a left mouse click.
+- Press Confirm to select an item.
+- Swipe with two fingers to scroll.
+- Adjust mouse sensitivity in Settings.
+- Access right-click functionality in Settings.
+
+### Remote Keyboard
+
+1. Select a text field on the television.
+2. Open the keyboard panel on your phone.
+3. Enter text using your phone keyboard.
+4. Press Send text.
+5. Press Enter to submit.
+
+### Mobile Interface
+
+- Compact dark theme
+- Dedicated YouTube and Jellyfin launch buttons
+- Large interactive touchpad
+- Playback and fullscreen controls
+- Volume and mute controls
+- Advanced settings menu
+- Persistent mouse sensitivity preference
+
+### Remote Control API
+
+All endpoints require dashboard authentication.
+
+| Method | Endpoint | Purpose |
+|--------|----------|---------|
+| POST | /api/remote/move | Move cursor |
+| POST | /api/remote/click | Mouse click |
+| POST | /api/remote/scroll | Scroll |
+| POST | /api/remote/type | Type text |
+| POST | /api/remote/key | Press keyboard key |
+
+Mouse movement requests are throttled and combined
+on the frontend to reduce server load.
+
+### Known Limitations
+
+- Xdotool requires an active X11 graphical session.
+- Some Unicode characters may not be supported.
+- Playback shortcuts depend on application focus.
+- Mouse movement currently uses HTTP rather than WebSockets.
+- An active server connection is required.
+
