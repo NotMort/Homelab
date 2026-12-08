@@ -157,11 +157,11 @@ Credentials and browser profiles must not be committed.
 - [x] Homepage integration
 - [ ] Configurable network addresses
 - [ ] Complete automated deployment
-- [ ] HTTPS support
+- [x] HTTPS support via Tailscale
 - [ ] Currently playing information
 - [ ] Integrated YouTube search
 - [ ] Automatic video fullscreen
-- [ ] Progressive Web App
+- [x] Progressive Web App
 - [ ] HDMI-CEC television control
 
 ## Author
@@ -171,3 +171,43 @@ Martin Gruber (NotMort)
 A personal homelab project combining full-stack
 development, Linux automation, virtualization
 and DevOps.
+
+## Progressive Web App
+
+Mort Media Hub can be installed as a standalone
+mobile application without an app store.
+
+### Features
+
+- Custom home screen icon
+- Standalone application window
+- Mobile-friendly TV controls
+- Automatic frontend updates
+- Private HTTPS access through Tailscale
+- Remote access over Wi-Fi and mobile data
+
+### HTTPS Setup
+
+Install Tailscale on the Media Hub machine and
+authenticate it with your private tailnet.
+
+Run:
+
+    sudo tailscale serve --bg http://127.0.0.1:8080
+
+Use the generated HTTPS address to access the dashboard.
+
+### Phone Installation
+
+1. Install Tailscale on your phone.
+2. Connect to your private tailnet.
+3. Open the Media Hub HTTPS address in Chrome.
+4. Authenticate with your dashboard credentials.
+5. Select Install app or Add to home screen.
+6. Launch Media Hub from your home screen.
+
+An active server connection is required to control
+the television.
+
+Do not expose the HTTP dashboard or noVNC directly
+to the public internet.

@@ -22,6 +22,25 @@ EXPECTED = base64.b64encode(
 
 @app.middleware("http")
 async def authenticate(request: Request, call_next):
+    # Allow browsers to retrieve public PWA assets.
+    path = request.url.path
+
+    public_files = {
+        "/manifest.webmanifest",
+        "/sw.js",
+        "/registerSW.js",
+        "/icons/icon-192.png",
+        "/icons/icon-512.png",
+    }
+
+    if request.method in {"GET", "HEAD"}:
+        if path in public_files or (
+            path.startswith("/workbox-")
+            and path.endswith(".js")
+            and "/" not in path[1:]
+        ):
+            return await call_next(request)
+
     authorization = request.headers.get(
         "Authorization", ""
     )
