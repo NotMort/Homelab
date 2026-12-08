@@ -1,0 +1,243 @@
+.dashboard {
+  max-width: 950px;
+  margin: auto;
+  padding: 32px 20px;
+}
+
+header, .brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+header {
+  justify-content: space-between;
+  margin-bottom: 36px;
+}
+
+h1 {
+  font-size: 26px;
+  margin: 0;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 0 0 16px;
+}
+
+p {
+  color: #94a3b8;
+  margin: 6px 0;
+}
+
+.online, .offline {
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-size: 13px;
+}
+
+.online {
+  background: #14532d;
+  color: #86efac;
+}
+
+.offline {
+  background: #7f1d1d;
+  color: #fca5a5;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.service {
+  padding: 28px;
+  text-align: left;
+  border: none;
+  border-radius: 20px;
+  color: white;
+  transition: transform .2s, filter .2s;
+}
+
+.service:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.15);
+}
+
+.youtube {
+  background: linear-gradient(135deg, #dc2626, #7f1d1d);
+}
+
+.jellyfin {
+  background: linear-gradient(135deg, #6366f1, #312e81);
+}
+
+.service h2 {
+  font-size: 26px;
+  margin: 18px 0 8px;
+}
+
+.service p {
+  color: #e2e8f0;
+}
+
+.service span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.panel {
+  background: #151e30;
+  border: 1px solid #253149;
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.panel button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #26334b;
+  color: white;
+  border: 1px solid #35445e;
+  padding: 14px;
+  border-radius: 12px;
+}
+
+.panel button:hover {
+  background: #3b4c69;
+}
+
+.url-form {
+  display: flex;
+  gap: 12px;
+}
+
+.url-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 12px;
+  background: #0b1120;
+  color: white;
+  border: 1px solid #35445e;
+}
+
+.playback {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  margin: 30px 0;
+}
+
+.playback .play {
+  background: #4f46e5;
+  border-radius: 50%;
+  padding: 20px;
+}
+
+.volume {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.volume input {
+  flex: 1;
+  min-width: 0;
+  accent-color: #818cf8;
+}
+
+.volume span {
+  min-width: 55px;
+  text-align: right;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  justify-content: center;
+  gap: 8px;
+  margin: 24px 0;
+}
+
+.dpad button {
+  height: 64px;
+}
+
+.desktop-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px;
+  background: #1e293b;
+  border: 1px solid #35445e;
+  border-radius: 14px;
+}
+
+.desktop-link:hover {
+  background: #334155;
+}
+
+.message {
+  text-align: center;
+  min-height: 24px;
+  margin: 18px 0;
+}
+
+footer {
+  text-align: center;
+  color: #64748b;
+  padding: 20px;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    padding: 20px 14px;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+
+  .brand p {
+    display: none;
+  }
+
+  .service {
+    padding: 18px;
+  }
+
+  .service h2 {
+    font-size: 22px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .url-form {
+    flex-direction: column;
+  }
+
+  .actions button {
+    font-size: 12px;
+  }
+}

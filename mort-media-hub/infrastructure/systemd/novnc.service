@@ -1,0 +1,14 @@
+[Unit]
+Description=Mort Media Hub Browser Remote
+After=network.target x11vnc.service
+Wants=x11vnc.service
+
+[Service]
+Type=simple
+User=mort
+ExecStart=/usr/bin/websockify --web=/usr/share/novnc/ 6080 127.0.0.1:5900
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

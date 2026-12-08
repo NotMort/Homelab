@@ -1,0 +1,173 @@
+# Mort Media Hub
+
+A self-hosted entertainment center that turns a Linux
+machine into a browser-controlled media player.
+
+Built for my personal Proxmox homelab.
+
+## Features
+
+- YouTube playback on a physical TV
+- Jellyfin integration
+- Persistent browser login and subscriptions
+- Remote video URL launching
+- Playback and navigation controls
+- HDMI volume and mute controls
+- Responsive mobile-friendly dashboard
+- Full remote desktop through noVNC
+- Password-protected web interface
+- Automatic startup with systemd
+- Homepage dashboard integration
+
+## Screenshots
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React | Frontend |
+| TypeScript | Frontend logic |
+| Vite | Build tooling |
+| FastAPI | REST API |
+| Python | System integration |
+| Chromium | Media playback |
+| Xdotool | Desktop automation |
+| PipeWire | Audio management |
+| noVNC | Browser-based remote desktop |
+| Systemd | Service management |
+| Debian | Operating system |
+| Proxmox | Virtualization |
+
+## Architecture
+
+```mermaid
+flowchart TD
+    PC[Desktop Browser] --> API
+    PHONE[Mobile Browser] --> API
+    HOME[Homepage Dashboard] --> API
+
+    subgraph VM[Debian Virtual Machine]
+        API[React and FastAPI]
+        API --> XDO[Xdotool]
+        API --> AUDIO[PipeWire]
+        XDO --> CHROME[Chromium]
+        CHROME --> GPU[NVIDIA GPU]
+        AUDIO --> GPU
+        VNC[noVNC] --> CHROME
+    end
+
+    CHROME --> YT[YouTube]
+    CHROME --> JF[Jellyfin Server]
+    GPU -->|HDMI| TV[Television]
+```
+
+## Hardware
+
+The original deployment uses:
+
+- Proxmox VE
+- Debian 13 with XFCE
+- 4 virtual CPU cores
+- 8 GB RAM
+- 40 GB virtual disk
+- NVIDIA GeForce GT 730
+- PCIe GPU passthrough
+- Physical HDMI connection to a television
+
+## Installation
+
+A working Linux graphical desktop, Node.js 24,
+and Python are required.
+
+```bash
+git clone https://github.com/NotMort/Homelab.git
+cd Homelab/mort-media-hub
+./scripts/install.sh
+```
+
+The installer builds the application. Desktop setup,
+GPU passthrough, local addresses, authentication and
+systemd configuration must be configured separately.
+
+## Development
+
+Start the backend:
+
+```bash
+cd backend
+source .venv/bin/activate
+uvicorn main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+Start the frontend in another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+## Production
+
+Build the frontend:
+
+```bash
+cd frontend
+npm run build
+```
+
+The production FastAPI entry point serves the
+compiled React application.
+
+Systemd service templates are available in
+infrastructure/systemd/.
+
+## Security
+
+This project is intended for trusted local networks.
+
+The initial deployment uses HTTP Basic authentication.
+HTTPS or an encrypted private network is recommended.
+
+Never expose the dashboard or noVNC directly to
+the public internet.
+
+Credentials and browser profiles must not be committed.
+
+## Limitations
+
+- Playback controls depend on desktop focus.
+- Some shortcuts differ between streaming services.
+- Opening a URL does not guarantee autoplay.
+- GPU decoding depends on hardware capabilities.
+- Local IP addresses and desktop paths currently
+  require manual configuration.
+
+## Roadmap
+
+- [x] YouTube integration
+- [x] Jellyfin integration
+- [x] GPU passthrough
+- [x] Web-based remote control
+- [x] Volume and mute controls
+- [x] Automatic startup
+- [x] Mobile-friendly dashboard
+- [x] Homepage integration
+- [ ] Configurable network addresses
+- [ ] Complete automated deployment
+- [ ] HTTPS support
+- [ ] Currently playing information
+- [ ] Integrated YouTube search
+- [ ] Automatic video fullscreen
+- [ ] Progressive Web App
+- [ ] HDMI-CEC television control
+
+## Author
+
+Martin Gruber (NotMort)
+
+A personal homelab project combining full-stack
+development, Linux automation, virtualization
+and DevOps.

@@ -1,0 +1,24 @@
+[Unit]
+Description=Mort Media Hub
+After=graphical-session.target pipewire.service
+Wants=pipewire.service
+
+[Service]
+Type=simple
+WorkingDirectory=/home/mort/mort-media-hub/backend
+
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/mort/.Xauthority
+Environment=XDG_RUNTIME_DIR=%t
+Environment=PYTHONUNBUFFERED=1
+
+EnvironmentFile=/home/mort/.config/mort-media-hub/config.env
+
+ExecStart=/home/mort/mort-media-hub/backend/.venv/bin/uvicorn production:app --host 0.0.0.0 --port 8080
+
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

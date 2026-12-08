@@ -1,0 +1,13 @@
+[Unit]
+Description=Mort Media Hub VNC Server
+After=display-manager.service
+Wants=display-manager.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/x11vnc -display :0 -auth /var/run/lightdm/root/:0 -rfbauth /home/mort/.vnc/passwd -forever -shared -localhost -rfbport 5900
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=graphical.target
